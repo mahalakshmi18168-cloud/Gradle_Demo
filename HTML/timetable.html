@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>class time table</title>
+        <style>
+            table{
+                width: 100%;
+                border-collapse: collapse;
+            }
+            th,td{
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align:center;
+            }
+            th{
+                background-color: chartreuse;
+            }
+            .elective-hour{
+                background-color:aqua;
+            }
+            .lab-hour{
+                background-color: blue;
+
+            }
+            .highlete-row{
+                background-color: rgb(225, 222, 222);
+            }
+            .header{
+              background-color: rgb(229, 83, 16);
+              font-weight: bold; 
+            }
+            .footer{
+              background-color: #d6133d;
+              font-weight: bold; 
+            }
+        </style>
+    </head>
+    <body>
+        <table>
+            <thead>
+                <tr class="header">
+                    <th>time</th>
+                    <th>monday</th>
+                    <th>tueday</th>
+                    <th>wednesday</th>
+                    <th>thurday</th>
+                    <th>friday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlete-row">
+                    <td>9:00 to 10:00</td>
+                    <td class="lab-hour">cn</td>
+                    <td class="elective-hour">cn</td>
+                    <td class="lab-hour">cn</td>
+                    <td class="elective-hour">cn</td>
+                    <td class="lab-hour">cn</td>
+                </tr>
+                <tr class="highlete-row">
+                <td>10:00 to 11:00</td>  
+                <td class="elective-hour">ai</td>
+                <td class="lab-hour">web</td>
+                <td class="elective-hour">ai</td>
+                <td class="lab-hour">web</td>
+                <td class="elective-hour">ai</td>
+                </tr>
+                <tr class="highlete-row">
+                    <td>11:00 to 12:00</td>
+                    <td class="lab-hour">cn</td>
+                    <td class="elective-hour">cn</td>
+                    <td class="lab-hour">cn</td>
+                    <td class="elective-hour">cn</td>
+                    <td class="lab-hour">cn</td>
+                </tr>
+                <tr class="highlete-row">
+                <td>12:00 to 1:00</td>  
+                <td colspan="5">lunch break</td>
+                </tr>
+                <tr class="highlete-row">
+                    <td>1:00 to 2:00</td>
+                    <td class="lab-hour">cn</td>
+                    <td class="elective-hour">cn</td>
+                    <td class="lab-hour">cn</td>
+                    <td class="elective-hour">cn</td>
+                    <td class="lab-hour">cn</td>
+                </tr>
+                <tr class="highlete-row">
+                <td>2:00 to 3:00</td>  
+                <td class="elective-hour">ai</td>
+                <td class="lab-hour">web</td>
+                <td class="elective-hour">ai</td>
+                <td class="lab-hour">web</td>
+                <td class="elective-hour">ai</td>
+                </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="footer"></tr>
+                    <td colspan="6">end of the time table</td>
+                    </tr>
+                </tfoot>
+            
+        </table>
+    </body>
+</html>

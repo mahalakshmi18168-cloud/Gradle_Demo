@@ -1,0 +1,71 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>jQuery Animations and Manipulations</title> 
+<style> 
+body { 
+font-family: Arial, sans-serif; 
+margin: 20px; 
+background-color: #f4f4f4; 
+} 
+.container { 
+background-color: #fff; 
+padding: 20px; 
+border-radius: 8px; 
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+} 
+p, ul { 
+margin: 10px 0; 
+} 
+.animated-div { 
+width: 100px; 
+height: 100px; 
+background-color: #3498db; 
+margin-top: 20px; 
+transition: background-color 0.5s; 
+} 
+</style> 
+</head> 
+<body> 
+<div class="container"> 
+<h1>jQuery Example</h1> 
+<!-- Paragraph and List to append content to --> 
+<p id="paragraph">This is a paragraph.</p> 
+<ul id="list">
+<li>Item 1</li> 
+<li>Item 2</li> 
+</ul> 
+<!-- Buttons for jQuery actions --> 
+<button id="appendText">Append Text to Paragraph</button> 
+<button id="appendListItem">Append List Item</button> 
+<button id="animateDiv">Animate Div</button> 
+<!-- Div to animate --> 
+<div id="animatedDiv" class="animated-div"></div> 
+</div> 
+<!-- jQuery Library --> 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+<script> 
+$(document).ready(function() { 
+// Append content to paragraph and list 
+$('#appendText').click(function() { 
+$('#paragraph').append(' This is the appended text.'); 
+}); 
+$('#appendListItem').click(function() { 
+$('#list').append('<li>New Item</li>'); 
+}); 
+// Animate div 
+$('#animateDiv').click(function() { 
+$('#animatedDiv').animate({ 
+width: '200px', 
+height: '200px' 
+}, 1000, function() { 
+// Change color after animation completes 
+$(this).css('background-color', '#e74c3c'); 
+}); 
+}); 
+}); 
+</script> 
+</body> 
+</html>

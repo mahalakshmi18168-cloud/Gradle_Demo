@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AJAX Simple Example</title>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body { font-family: Arial; padding: 20px; }
+button { margin: 5px; padding: 8px 15px; }
+pre { background: #eee; padding: 10px; }
+</style>
+</head>
+
+<body>
+
+<h2>AJAX Example (Simple Version)</h2>
+
+<button id="btn1">Load Text (JS)</button>
+<button id="btn2">Load Text (jQuery)</button>
+<button id="btn3">Load JSON</button>
+<button id="btn4">Parse JSON</button>
+
+<h3>Text Output</h3>
+<pre id="textOut"></pre>
+
+<h3>JSON Output</h3>
+<pre id="jsonOut"></pre>
+
+<script>
+// 1. Vanilla JS - Load text file
+document.getElementById("btn1").onclick = function() {
+    let x = new XMLHttpRequest();
+    x.open("GET", "sample.txt", true);
+    x.onload = () => document.getElementById("textOut").textContent = x.responseText;
+    x.send();
+};
+
+// 2. jQuery - Load text file
+$("#btn2").click(() => {
+    $.get("sample.txt")
+      .done(data => $("#textOut").text(data))
+      .fail(() => $("#textOut").text("Error loading text file"));
+});
+
+// 3. Load JSON file
+$("#btn3").click(() => {
+    $.getJSON("data.json")
+      .done(data => $("#jsonOut").text(JSON.stringify(data, null, 2)))
+      .fail(() => $("#jsonOut").text("Error loading JSON"));
+});
+
+// 4. Parse JSON string
+$("#btn4").click(() => {
+    let jsonString = '{"name":"John","age":30,"city":"New York"}';
+    let obj = JSON.parse(jsonString);
+
+    $("#jsonOut").text(
+        "Name: " + obj.name +
+        "\nAge: " + obj.age +
+        "\nCity: " + obj.city
+    );
+});
+</script>
+
+</body>
+</html>

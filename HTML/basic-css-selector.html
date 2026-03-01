@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>basic css selector</title>
+        <style>
+            /* using tags */
+            h1{
+                color: blue;
+            }
+            /* using ids */
+            #welcome{
+                color: red;
+            }
+            #about{
+                color: blueviolet;
+
+            }
+            /* using classes */
+            .heading{
+                color: coral;
+            }
+            /* multiple selector */
+            #welcome , #about{
+                border: 1px solid black;
+            }
+            /* nested selector */
+            #about p{
+                font-size: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="welcome">
+            <h1>Welcome</h1>
+            <p>We aim to bring the brightest minds from diverse cultures in celebration of programming prowess and excellence.
+                Your influence can be invaluable in inspiring budding coders to compete in the global challenge and become a 
+                part of the 𝐓𝐂𝐒 𝐂𝐨𝐝𝐞𝐕𝐢𝐭𝐚 legacy.The "Guinness 
+            </p>
+        </div>
+        <div id="about">
+            <h1 class="heading">About</h1>
+            <p>We aim to bring the brightest minds from diverse cultures in celebration of programming prowess and excellence.
+                Your influence can be invaluable in inspiring budding coders to compete in the global challenge and become a 
+                part of the 𝐓𝐂𝐒 𝐂𝐨𝐝𝐞𝐕𝐢𝐭𝐚 legacy.The "Guinness 
+            </p>
+        </div>
+    </body>
+</html>

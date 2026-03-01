@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JSON and Crypto Operations</title>
+<style>
+    
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #eef6ff;
+        color: #222;
+        margin: 40px;
+    }
+    h2 {
+        color: #004488;
+        border-bottom: 2px solid #004488;
+        padding-bottom: 5px;
+    }
+    .box {
+        background-color: #ffffff;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+        background-color: #004488;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #003366;
+    }
+    pre {
+        background-color: #f7f7f7;
+        border: 1px solid #ccc;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+    }
+</style>
+</head>
+<body>
+
+<h2>JavaScript JSON & Crypto Operations</h2>
+
+<!-- a) JSON text to JavaScript Object -->
+<div class="box">
+    <h3>a) Convert JSON Text to JavaScript Object</h3>
+    <button onclick="convertJSON()">Convert</button>
+    <pre id="output1"></pre>
+</div>
+
+<!-- b) Convert JSON result into a Date -->
+<div class="box">
+    <h3>b) Convert JSON Date String into JavaScript Date</h3>
+    <button onclick="convertToDate()">Convert</button>
+    <pre id="output2"></pre>
+</div>
+
+<!-- c) JSON to CSV and CSV to JSON -->
+<div class="box">
+    <h3>c) Convert JSON ⇄ CSV</h3>
+    <button onclick="jsonToCsv()">JSON → CSV</button>
+    <button onclick="csvToJson()">CSV → JSON</button>
+    <pre id="output3"></pre>
+</div>
+
+<!-- d) Create hash using crypto.createHash() -->
+<div class="box">
+    <h3>d) Create Hash from String (Node.js demo)</h3>
+    <p>This requires Node.js to run (not supported directly in browser).</p>
+    <pre>
+// Node.js code:
+const crypto = require('crypto');
+const hash = crypto.createHash('sha256')
+                   .update('HelloWorld')
+                   .digest('hex');
+console.log(hash);
+    </pre>
+</div>
+
+<script>
+// a) Convert JSON Text to Object
+function convertJSON() {
+    const jsonText = '{"name":"Alice","age":22,"city":"Mysuru"}';
+    const obj = JSON.parse(jsonText);
+    document.getElementById("output1").innerText = 
+        "JSON Text: " + jsonText + "\nConverted Object: " + JSON.stringify(obj, null, 2);
+}
+
+// b) Convert JSON result into a Date
+function convertToDate() {
+    const jsonText = '{"name":"Bob","dob":"2003-05-12"}';
+    const obj = JSON.parse(jsonText);
+    const date = new Date(obj.dob);
+    document.getElementById("output2").innerText = 
+        "Original JSON: " + jsonText + "\\nConverted Date Object: " + date;
+}
+
+// c) Convert JSON to CSV and CSV to JSON
+const jsonArray = [
+    {id:1, name:"John", age:25},
+    {id:2, name:"Mary", age:22},
+    {id:3, name:"Alex", age:27}
+];
+
+function jsonToCsv() {
+    const keys = Object.keys(jsonArray[0]);
+    const csv = [keys.join(",")]
+        .concat(jsonArray.map(obj => keys.map(k => obj[k]).join(",")))
+        .join("\\n");
+    document.getElementById("output3").innerText = "Converted CSV:\\n" + csv;
+}
+
+function csvToJson() {
+    const csv = "id,name,age\\n1,John,25\\n2,Mary,22\\n3,Alex,27";
+    const [header, ...rows] = csv.split("\\n");
+    const keys = header.split(",");
+    const json = rows.map(row => {
+        const values = row.split(",");
+        return Object.fromEntries(keys.map((k,i) => [k, values[i]]));
+    });
+    document.getElementById("output3").innerText = 
+        "CSV Text:\\n" + csv + "\\n\\nConverted JSON:\\n" + JSON.stringify(json, null, 2);
+}
+</script>
+
+</body>
+</html>
